@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Uganda Unit Trusts — by Butiga Jonathan</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --forest:   #0A1F0F;
+    --deep:     #061409;
+    --panel:    #0F2A14;
+    --border:   #1A3D20;
+    --gold:     #D4A017;
+    --gold-dim: #D4A01730;
+    --mint:     #2ECC71;
+    --white:    #F0F5F1;
+    --muted:    #6B8F76;
+    --soft:     #3A5E45;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--forest);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: #061409ee;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+  }
+  .nav-logo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800; font-size: 16px;
+    color: var(--gold);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--white); font-weight: 400; }
+  nav ul { list-style: none; display: flex; gap: 24px; }
+  nav ul a {
+    color: var(--muted); text-decoration: none; font-size: 13px;
+    transition: color .2s;
+  }
+  nav ul a:hover { color: var(--white); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 40%, #1A4D2220, transparent);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 11px; color: var(--gold);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 28px; width: fit-content;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(32px, 8vw, 58px);
+    font-weight: 800; line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+    max-width: 640px;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+
+  /* typewriter intro */
+  .intro-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 14px;
+    padding: 24px 22px;
+    max-width: 640px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  .intro-label {
+    font-size: 10px; color: var(--gold);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .intro-text {
+    font-size: 14px; color: #B8D4BE; line-height: 1.75;
+    min-height: 140px;
+  }
+  #typed-cursor {
+    display: inline-block; width: 2px; height: 1em;
+    background: var(--gold); margin-left: 2px;
+    vertical-align: middle;
+    animation: blink 0.9s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .disclaimer-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #1A1000;
+    border: 1px solid #D4A01750;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px; color: #D4A017CC;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 60px 24px; max-width: 720px; margin: 0 auto; }
+  .section-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--white); margin-bottom: 6px;
+  }
+  .section-sub {
+    font-size: 13px; color: var(--muted); margin-bottom: 28px;
+  }
+  .divider {
+    border: none; border-top: 1px solid var(--border);
+    max-width: 720px; margin: 0 auto;
+  }
+
+  /* ── FUND CARDS ── */
+  .fund-grid { display: flex; flex-direction: column; gap: 14px; }
+  .fund-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    transition: border-color .2s, transform .15s;
+  }
+  .fund-card:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .fund-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .fund-name { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; color: var(--white); }
+  .fund-type { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .fund-rate { font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 800; color: var(--mint); }
+  .fund-rate span { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .fund-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .tag {
+    font-size: 10px; border-radius: 6px;
+    padding: 3px 9px; color: var(--white);
+    background: var(--soft); border: 1px solid var(--border);
+    letter-spacing: 0.04em;
+  }
+  .tag.gold { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+
+  /* ── PROJECTOR ── */
+  .projector-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 20px;
+  }
+  label.field-label {
+    display: block; font-size: 11px; color: var(--muted);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 7px;
+  }
+  .input-wrap { position: relative; margin-bottom: 20px; }
+  .input-prefix {
+    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    color: var(--gold); font-size: 13px; font-weight: 600;
+  }
+  input[type="text"], input[type="number"], select {
+    width: 100%; background: #071209;
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px 12px 52px;
+    color: var(--white); font-size: 15px; font-family: 'Inter', sans-serif;
+    font-weight: 600; outline: none;
+    transition: border-color .2s;
+  }
+  input[type="text"]:focus, input[type="number"]:focus, select:focus {
+    border-color: var(--gold);
+  }
+  select { padding-left: 14px; cursor: pointer; }
+  .period-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .period-btn {
+    background: #071209; border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 14px;
+    color: var(--muted); font-size: 13px; cursor: pointer;
+    transition: all .15s;
+  }
+  .period-btn.active {
+    background: var(--gold); border-color: var(--gold);
+    color: var(--deep); font-weight: 700;
+  }
+  .results-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin-top: 20px;
+  }
+  .result-box {
+    background: #071209; border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px;
+  }
+  .result-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .result-value { font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 700; color: var(--mint); }
+  .result-value.gold { color: var(--gold); }
+
+  /* ── GLOSSARY ── */
+  .search-wrap { position: relative; margin-bottom: 24px; }
+  .search-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-size: 16px;
+  }
+  #glossary-search {
+    padding-left: 42px; font-weight: 400;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--white);
+    font-size: 14px;
+  }
+  #glossary-search:focus { border-color: var(--gold); }
+  .glossary-list { display: flex; flex-direction: column; gap: 12px; }
+  .glossary-item {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px;
+    transition: border-color .2s;
+  }
+  .glossary-item:hover { border-color: var(--soft); }
+  .glossary-term {
+    font-family: 'Poppins', sans-serif; font-weight: 600;
+    font-size: 14px; color: var(--gold); margin-bottom: 6px;
+  }
+  .glossary-def { font-size: 13px; color: #B8D4BE; line-height: 1.6; }
+  .no-results { font-size: 13px; color: var(--muted); padding: 20px 0; text-align: center; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 36px 24px;
+    text-align: center;
+  }
+  .footer-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px; font-weight: 800;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .footer-copy { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.7; }
+  .footer-legal {
+    font-size: 11px; color: var(--soft);
+    max-width: 480px; margin: 12px auto 0;
+    line-height: 1.6;
+  }
+
+  /* ── HIGHLIGHT for search ── */
+  mark { background: var(--gold-dim); color: var(--gold); border-radius: 2px; }
+
+  @media (max-width: 500px) {
+    .results-grid { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Butiga<span> · Uganda Unit Trusts</span></div>
+  <ul>
+    <li><a href="#funds">Funds</a></li>
+    <li><a href="#projector">Projector</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Uganda · CMA Regulated · 2026</div>
+  <h1>Stop guessing. <em>Know</em> your returns.</h1>
+
+  <div class="intro-card">
+    <div class="intro-label">👋 From the builder</div>
+    <div class="intro-text" id="typed-text"></div><span id="typed-cursor"></span>
+  </div>
+
+  <div class="disclaimer-pill">
+    ⚠️ All data is estimated. Figures shown are for reference only — verify directly with your fund manager.
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<!-- FUND CARDS -->
+<section id="funds">
+  <div class="section-title">Top Unit Trust Funds in Uganda</div>
+  <div class="section-sub">Current annual yields — as of mid-2025 published fact sheets</div>
+  <div class="fund-grid">
+
+    <div class="fund-card">
+      <div class="fund-top">
+        <div>
+          <div class="fund-name">Sanlam Income Fund</div>
+          <div class="fund-type">Fixed Income · UGX</div>
+        </div>
+        <div class="fund-rate">13.11%<span> / yr</span></div>
+      </div>
+      <div style="font-size:12px;color:#8AABAA;line-height:1.6;margin-bottom:10px;">
+        Invests in treasury bonds, corporate bonds, and fixed deposits. Designed for capital preservation with consistent monthly income. One of Uganda's most consistently top-performing funds.
+      </div>
+      <div class="fund-tags">
+        <span class="tag gold">Top Performer</span>
+        <span class="tag">Low Risk</span>
+        <span class="tag">Min: UGX 100,000</span>
+        <span class="tag">Daily Compounding</span>
+      </div>
+      <div style="margin-top:12px;">
+        <a href="https://www.sanlameastafrica.com" target="_blank" style="display:inline-block;background:#D4A017;color:#0A1F0F;padding:8px 12px;border-radius:6px;text-decoration:none;font-weight:600;font-size:11px;">
+          Visit Sanlam Uganda →
+        </a>
+      </div>
+    </div>
+
+    <div class="fund-card">
+      <div class="fund-top">
+        <div>
+          <div class="fund-name">UAP Old Mutual Umbrella Trust</div>
+          <div class="fund-type">Balanced Fund · UGX</div>
+        </div>
+        <div class="fund-rate">12.55%<span> / yr</span></div>
+      </div>
+      <div style="font-size:12px;color:#8AABAA;line-height:1.6;margin-bottom:10px;">
+        Uganda's largest fund by assets under management — over UGX 2 trillion. Blends government bonds with some equities. Reliable, well-established, with a long track record in the Ugandan market.
+      </div>
+      <div class="fund-tags">
+        <span class="tag gold">Largest AUM</span>
+        <span class="tag">Low–Med Risk</span>
+        <span class="tag">Min: UGX 100,000</span>
+      </div>
+      <div style="margin-top:12px;">
+        <a href="https://www.uapoldmutual.co.ug" target="_blank" style="display:inline-block;background:#D4A017;color:#0A1F0F;padding:8px 12px;border-radius:6px;text-decoration:none;font-weight:600;font-size:11px;">
+          Visit UAP Old Mutual →
+        </a>
+      </div>
+    </div>
+
+    <div class="fund-card">
+      <div class="fund-top">
+        <div>
+          <div class="fund-name">UAP Old Mutual Money Market</div>
+          <div class="fund-type">Money Market · UGX</div>
+        </div>
+        <div class="fund-rate">12.01%<span> / yr</span></div>
+      </div>
+      <div style="font-size:12px;color:#8AABAA;line-height:1.6;margin-bottom:10px;">
+        Focuses on short-term, highly liquid instruments — treasury bills and short deposits. Ideal if you need to access your money quickly while still earning better than a bank savings account.
+      </div>
+      <div class="fund-tags">
+        <span class="tag">Low Risk</span>
+        <span class="tag">High Liquidity</span>
+        <span class="tag">Min: UGX 100,000</span>
+      </div>
+      <div style="margin-top:12px;">
+        <a href="https://www.uapoldmutual.co.ug" target="_blank" style="display:inline-block;background:#D4A017;color:#0A1F0F;padding:8px 12px;border-radius:6px;text-decoration:none;font-weight:600;font-size:11px;">
+          Visit UAP Old Mutual →
+        </a>
+      </div>
+    </div>
+
+    <div class="fund-card">
+      <div class="fund-top">
+        <div>
+          <div class="fund-name">Sanlam Dollar Fund</div>
+          <div class="fund-type">Fixed Income · USD</div>
+        </div>
+        <div class="fund-rate">6.84%<span> / yr</span></div>
+      </div>
+      <div style="font-size:12px;color:#8AABAA;line-height:1.6;margin-bottom:10px;">
+        A USD-denominated fund for investors who want to protect savings from UGX depreciation. Earns in US dollars — useful if you have dollar income or dollar-based financial goals.
+      </div>
+      <div class="fund-tags">
+        <span class="tag gold">USD Fund</span>
+        <span class="tag">Low Risk</span>
+        <span class="tag">FX Protection</span>
+      </div>
+      <div style="margin-top:12px;">
+        <a href="https://www.sanlameastafrica.com" target="_blank" style="display:inline-block;background:#D4A017;color:#0A1F0F;padding:8px 12px;border-radius:6px;text-decoration:none;font-weight:600;font-size:11px;">
+          Visit Sanlam Uganda →
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- PROJECTOR -->
+<section id="projector">
+  <div class="section-title">Rate Projector</div>
+  <div class="section-sub">Project your exact returns with daily compounding — no guesswork, just data</div>
+
+  <div class="projector-card">
+    <label class="field-label">Your Principal (UGX)</label>
+    <div class="input-wrap">
+      <span class="input-prefix">UGX</span>
+      <input type="text" id="principal-input" placeholder="30,000,000" value="30,000,000" oninput="formatAndCalc(this)" />
+    </div>
+
+    <label class="field-label">Select Fund</label>
+    <select id="fund-select" onchange="calculate()" style="padding:12px 14px;margin-bottom:20px;">
+      <option value="13.11">Sanlam Income Fund — 13.11%</option>
+      <option value="12.55">UAP Old Mutual Umbrella — 12.55%</option>
+      <option value="12.01">UAP Money Market — 12.01%</option>
+      <option value="6.84">Sanlam Dollar Fund — 6.84%</option>
+    </select>
+
+    <label class="field-label">Projection Period</label>
+    <div class="period-row" id="period-row">
+      <button class="period-btn" onclick="setPeriod(6, this)">6 Months</button>
+      <button class="period-btn active" onclick="setPeriod(12, this)">1 Year</button>
+      <button class="period-btn" onclick="setPeriod(24, this)">2 Years</button>
+      <button class="period-btn" onclick="setPeriod(36, this)">3 Years</button>
+      <button class="period-btn" onclick="setPeriod(60, this)">5 Years</button>
+    </div>
+
+    <div class="results-grid" id="results">
+      <div class="result-box">
+        <div class="result-label">Final Value</div>
+        <div class="result-value" id="final-val">—</div>
+      </div>
+      <div class="result-box">
+        <div class="result-label">Total Gain</div>
+        <div class="result-value gold" id="total-gain">—</div>
+      </div>
+      <div class="result-box">
+        <div class="result-label">Avg / Month</div>
+        <div class="result-value" id="monthly-avg">—</div>
+      </div>
+      <div class="result-box">
+        <div class="result-label">Avg / Day</div>
+        <div class="result-value" id="daily-avg">—</div>
+      </div>
+    </div>
+
+    <p style="font-size:11px;color:#3A5E45;margin-top:16px;">
+      ⚠️ Estimated figures only. Based on published yields — actual returns vary. All data is estimated.
+    </p>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- GLOSSARY -->
+<section id="glossary">
+  <div class="section-title">Financial Terms Glossary</div>
+  <div class="section-sub">Search any term to understand what it means — no jargon</div>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="glossary-search" placeholder="Search a term e.g. yield, compound, NAV…" oninput="filterGlossary(this.value)" />
+  </div>
+
+  <div class="glossary-list" id="glossary-list"></div>
+</section>
+
+<hr class="divider"/>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Butiga Jonathan</div>
+  <div class="footer-copy">
+    Financial literacy shouldn't require a degree. This platform helps Ugandans understand,<br/>calculate, and track unit trust returns — clearly and confidently.
+  </div>
+  <div class="footer-legal">
+    © 2026 Butiga Jonathan. All rights reserved.<br/>
+    All data is estimated and for educational purposes only. Past performance does not guarantee future returns.
+    Funds are regulated by the Capital Markets Authority (CMA) of Uganda.
+    This website does not constitute financial advice.
+  </div>
+</footer>
+
+<script>
+// ── TYPEWRITER ──
+const fullText = `Most Ugandans leave money in savings accounts earning 4–5% when unit trusts are quietly earning 12–13%.\n\nThe problem? Unit trusts feel complicated. You don't understand how they work. You can't track returns without calling your fund manager. You have no idea what your money will actually be worth in a year.\n\nThis platform changes that.\n\nBuilt by Butiga Jonathan, it's a free tool designed to demystify Uganda's best unit trusts — Sanlam, UAP, and others. See exactly how your money compounds daily. Calculate what UGX 30 million becomes in 6 months, 1 year, 5 years. Understand the terms. Make informed decisions without guesswork.\n\nNo hidden fees. No sales pitch. Just data, clarity, and the math that matters.\n\nStart now. See the difference.\n\nNote: all figures estimated — verify with your fund manager before investing.`;
+
+let charIndex = 0;
+const el = document.getElementById('typed-text');
+function typeNext() {
+  if (charIndex < fullText.length) {
+    const ch = fullText[charIndex];
+    if (ch === '\n') el.innerHTML += '<br/>';
+    else el.innerHTML += ch;
+    charIndex++;
+    const delay = ch === '.' || ch === ',' ? 160 : ch === '—' ? 280 : 28;
+    setTimeout(typeNext, delay);
+  } else {
+    document.getElementById('typed-cursor').style.display = 'none';
+  }
+}
+setTimeout(typeNext, 800);
+
+// ── PROJECTOR ──
+let activePeriod = 12;
+
+function formatUGX(v) {
+  if (v >= 1e9) return 'UGX ' + (v / 1e9).toFixed(2) + 'B';
+  if (v >= 1e6) return 'UGX ' + (v / 1e6).toFixed(2) + 'M';
+  return 'UGX ' + Math.round(v).toLocaleString();
+}
+
+function getRawPrincipal() {
+  const raw = document.getElementById('principal-input').value.replace(/,/g, '');
+  return parseFloat(raw) || 0;
+}
+
+function setPeriod(months, btn) {
+  activePeriod = months;
+  document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  calculate();
+}
+
+function formatAndCalc(inp) {
+  const raw = inp.value.replace(/,/g, '').replace(/[^0-9]/g, '');
+  const num = parseInt(raw || '0', 10);
+  inp.value = num ? num.toLocaleString() : '';
+  calculate();
+}
+
+function calculate() {
+  const p = getRawPrincipal();
+  const r = parseFloat(document.getElementById('fund-select').value) / 100;
+  const m = activePeriod;
+  if (!p) {
+    ['final-val','total-gain','monthly-avg','daily-avg'].forEach(id => document.getElementById(id).textContent = '—');
+    return;
+  }
+  const finalVal = p * Math.pow(1 + r / 12, m);
+  const gain = finalVal - p;
+  const days = m * 30.44;
+  document.getElementById('final-val').textContent = formatUGX(finalVal);
+  document.getElementById('total-gain').textContent = '+' + formatUGX(gain);
+  document.getElementById('monthly-avg').textContent = formatUGX(gain / m);
+  document.getElementById('daily-avg').textContent = formatUGX(gain / days);
+}
+
+calculate();
+
+// ── GLOSSARY ──
+const TERMS = [
+  { term: "Unit Trust", def: "A pooled investment scheme where many people put their money together. A professional fund manager invests that combined pool in bonds, treasury bills, and other assets. Returns are shared among all investors based on how much they put in." },
+  { term: "Fund Manager", def: "The company or professional team that decides where to invest the pooled money. In Uganda, examples include Sanlam, UAP Old Mutual, ICEA Lion, Britam, and Xeno. They charge a management fee for this service." },
+  { term: "Annual Yield", def: "The percentage return your investment earns over one full year. A yield of 13% means if you invest UGX 1,000,000, you earn about UGX 130,000 in a year — before any fees." },
+  { term: "Effective Annual Yield", def: "The real annualised return after compounding is applied. Because unit trusts compound daily, the effective yield is slightly higher than the stated rate over time." },
+  { term: "Compound Interest", def: "Earning interest on your interest. In unit trusts, your daily earnings are added back to your balance and then earn returns themselves the next day. Over time, this snowball effect significantly grows your money." },
+  { term: "Daily Compounding", def: "The frequency at which returns are calculated and added to your balance. Ugandan unit trusts compound daily — meaning your money grows every single day it sits in the fund." },
+  { term: "Principal", def: "The initial amount of money you deposit into a fund. If you invest UGX 30 million, that UGX 30 million is your principal. Your returns are calculated on top of this." },
+  { term: "NAV (Net Asset Value)", def: "The price of one unit in a fund. It's calculated daily by dividing the total value of all the fund's assets by the number of units outstanding. When NAV rises, your investment is worth more." },
+  { term: "Unit", def: "The smallest share of ownership in a unit trust fund. When you invest, you are issued a number of units based on the current NAV. The more units you hold, the larger your stake." },
+  { term: "Capital Preservation", def: "A strategy where the fund's main goal is to protect the money you put in — not to take big risks for big gains. Funds like the Sanlam Income Fund are designed with capital preservation in mind." },
+  { term: "Money Market Fund", def: "A type of unit trust that invests in very short-term, low-risk instruments like 91-day treasury bills and short bank deposits. These funds are highly liquid — you can access your money quickly." },
+  { term: "Fixed Income Fund", def: "Invests in instruments that pay a fixed rate — like government bonds, corporate bonds, and fixed deposits. More stable than equities but typically higher-yielding than pure money market funds." },
+  { term: "Balanced Fund", def: "A fund that mixes fixed income securities (like bonds) with some equities (shares). It aims for moderate growth with moderate risk — a middle ground between conservative and aggressive investing." },
+  { term: "AUM (Assets Under Management)", def: "The total market value of all the money a fund manager is currently managing on behalf of investors. UAP Old Mutual Uganda has the largest AUM — over UGX 2 trillion — making it the biggest fund manager in the country." },
+  { term: "Treasury Bill (T-Bill)", def: "A short-term government security issued by the Bank of Uganda. Maturities are 91, 182, or 364 days. T-bills are among the safest investments in Uganda and form a core part of money market fund portfolios." },
+  { term: "Treasury Bond", def: "A longer-term government security (usually 2–15 years) that pays semi-annual interest (coupon). Bonds are held by most Ugandan unit trust funds as a core asset to generate steady returns." },
+  { term: "Liquidity", def: "How easily and quickly you can convert your investment back into cash without losing significant value. Money market funds have high liquidity. Some balanced or equity funds may require a few days to process withdrawals." },
+  { term: "Risk Tolerance", def: "Your personal comfort level with the possibility of losing some or all of your investment in exchange for potentially higher returns. Conservative investors prefer money market or income funds; aggressive investors may prefer equity funds." },
+  { term: "CMA (Capital Markets Authority)", def: "The government body in Uganda that regulates all investment fund managers and unit trust operators. Any legitimate unit trust in Uganda must be licensed and supervised by the CMA." },
+  { term: "Management Fee", def: "A percentage deducted from your returns by the fund manager to cover their operating costs. Most Ugandan unit trusts quote yields net of fees, meaning the published yield is what you actually receive after fees are taken." },
+  { term: "Redemption", def: "The process of withdrawing your money from a unit trust fund. You request a redemption, your units are sold at the current NAV, and the proceeds are sent to your bank or mobile money account." },
+  { term: "Dividend", def: "Some funds distribute a portion of their earnings to investors regularly — this is called a dividend. Other funds reinvest earnings automatically (accumulation). Check your fund's type when you sign up." },
+  { term: "Inflation", def: "The general rise in prices over time. If inflation is 7% and your fund earns 13%, your real purchasing power grows by about 6%. The goal is always to invest at a yield that beats inflation." },
+  { term: "Diversification", def: "Spreading money across multiple types of assets to reduce risk. A balanced unit trust does this for you automatically — instead of putting all your money in one bond, the fund invests across many instruments." },
+];
+
+function highlight(text, query) {
+  if (!query) return text;
+  const re = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+
+function renderGlossary(query = '') {
+  const list = document.getElementById('glossary-list');
+  const filtered = TERMS.filter(t =>
+    t.term.toLowerCase().includes(query.toLowerCase()) ||
+    t.def.toLowerCase().includes(query.toLowerCase())
+  );
+  if (!filtered.length) {
+    list.innerHTML = `<div class="no-results">No terms found for "${query}" — try a different word.</div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(t => `
+    <div class="glossary-item">
+      <div class="glossary-term">${highlight(t.term, query)}</div>
+      <div class="glossary-def">${highlight(t.def, query)}</div>
+    </div>
+  `).join('');
+}
+
+function filterGlossary(val) { renderGlossary(val.trim()); }
+
+renderGlossary();
+</script>
+</body>
+</html>
